@@ -1,0 +1,27 @@
+{
+  "endpoint": "https://pro-api.coinmarketcap.com/v5/real-world-assets/quotes/latest",
+  "parameters": {
+    "rwa_id": [
+      2,
+      1
+    ],
+    "convert": "USD"
+  },
+  "response_timestamp_utc": "2026-12-04T08:14:22.834Z",
+  "http_status": 200,
+  "api_error_code": 0,
+  "request_credit_count": 1,
+  "underlying_assets": 2,
+  "tokens": [
+    "NVDAX",
+    "NVDAon",
+    "PAXG",
+    "XAUt"
+  ],
+  "groups_with_comparable_timestamps": 0,
+  "raw_response_sha256": "b1871a8d19a889933ef5bbb09acfc8de46df5f0fa32a2af7a857a23d32d4d238",
+  "verification": "Authenticated request and independent offline replay by the original v3 adapter",
+  "returned_token_entries": 16,
+  "returned_entries_with_price": 15,
+  "selected_token_quote_count": 4
+}

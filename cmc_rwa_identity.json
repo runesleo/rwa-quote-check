@@ -1,0 +1,51 @@
+{
+  "source": "https://pro-api.coinmarketcap.com/public-api/v2/cryptocurrency/info",
+  "api_timestamp": "2026-12-02T12:49:20.240Z",
+  "http": 200,
+  "response_sha256": "998ec33bafd3a41800bbf447e6d0f4d6d493bfdc6223b5071509a535970d1410",
+  "scope": "selected same-chain pairs from actual official CMC metadata",
+  "rows": [
+    {
+      "id": 36992,
+      "symbol": "NVDAX",
+      "platform": "solana",
+      "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+    },
+    {
+      "id": 38093,
+      "symbol": "NVDAon",
+      "platform": "solana",
+      "address": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo"
+    },
+    {
+      "id": 4705,
+      "symbol": "PAXG",
+      "platform": "ethereum",
+      "address": "0x45804880de22913dafe09f4980848ece6ecbaf78"
+    },
+    {
+      "id": 5176,
+      "symbol": "XAUt",
+      "platform": "ethereum",
+      "address": "0x68749665FF8D2d112Fa859AA293F07A622782F38"
+    }
+  ],
+  "history_attempt": {
+    "endpoint": "https://pro-api.coinmarketcap.com/public-api/v1/k-line/points",
+    "task": "task_d1dce114797d8201",
+    "window_utc": [
+      "2026-11-25",
+      "2026-12-01"
+    ],
+    "http_status": [
+      429,
+      429,
+      429,
+      429
+    ],
+    "api_error_code": "1022",
+    "successful_series": 0,
+    "returned_points": 0,
+    "conclusion": "Anonymous access limit reached; no retry, no alternative identity. No claim history coverage."
+  }
+}

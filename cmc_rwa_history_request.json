@@ -1,0 +1,15 @@
+{
+  "method": "GET",
+  "endpoint": "https://pro-api.coinmarketcap.com/v5/real-world-assets/quotes/historical",
+  "parameters": {
+    "rwa_slug": "nvidia,gold",
+    "interval": "daily",
+    "count": 7,
+    "convert": "USD",
+    "time_end": "2026-12-01T23:59:59Z"
+  },
+  "maximum_expected_data_points": 14,
+  "documented_credit_count_if_14_returned": 1,
+  "requires_own_authorized_key": true,
+  "network_called": false
+}

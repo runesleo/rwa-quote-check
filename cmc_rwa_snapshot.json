@@ -1,0 +1,45 @@
+{
+  "source": "https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest",
+  "api_timestamp": "2026-12-02T12:34:03.363Z",
+  "credit_count": 0,
+  "synthetic": true,
+  "rows": [
+    {
+      "id": 4705,
+      "name": "PAX Gold",
+      "symbol": "PAXG",
+      "price": 1990.0,
+      "market_cap": 199000000.0,
+      "volume_24h": 2189000.0,
+      "last_updated": "2026-12-02T12:33:45Z"
+    },
+    {
+      "id": 5176,
+      "name": "Tether Gold",
+      "symbol": "XAUt",
+      "price": 2010.0,
+      "market_cap": 201000000.0,
+      "volume_24h": 2211000.0,
+      "last_updated": "2026-12-02T12:33:45Z"
+    },
+    {
+      "id": 36992,
+      "name": "NVIDIA tokenized stock (xStock)",
+      "symbol": "NVDAX",
+      "price": 99.0,
+      "market_cap": 9900000.0,
+      "volume_24h": 108900.0,
+      "last_updated": "2026-12-02T12:33:45Z"
+    },
+    {
+      "id": 38093,
+      "name": "NVIDIA Tokenized Stock (Ondo)",
+      "symbol": "NVDAon",
+      "price": 101.0,
+      "market_cap": 10100000.0,
+      "volume_24h": 111100.0,
+      "last_updated": "2026-12-02T12:33:45Z"
+    }
+  ],
+  "response_sha256": "af78b9e9cf3230ab051d10f91042b919e22bf12894feb4466ef4bc359433be9f"
+}

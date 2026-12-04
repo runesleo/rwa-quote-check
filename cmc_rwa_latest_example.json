@@ -1,0 +1,66 @@
+{
+  "data": {
+    "rwa_assets": [
+      {
+        "rwa_id": 2,
+        "symbol": "NVDA",
+        "quotes": [
+          {
+            "symbol": "USD",
+            "average_tokenized_price": 151.25
+          }
+        ],
+        "tokens": [
+          {
+            "crypto_id": 36992,
+            "symbol": "NVDAX",
+            "price": 151.3,
+            "market_cap": 140000000,
+            "volume_24h": 60000000,
+            "last_updated": "2026-12-01T11:59:42Z"
+          },
+          {
+            "crypto_id": 38093,
+            "symbol": "NVDAon",
+            "price": 151.2,
+            "market_cap": 62000000,
+            "volume_24h": 12000000,
+            "last_updated": "2026-12-01T11:59:50Z"
+          }
+        ]
+      },
+      {
+        "rwa_id": 1,
+        "symbol": "GOLD",
+        "quotes": [
+          {
+            "symbol": "USD",
+            "average_tokenized_price": 3700
+          }
+        ],
+        "tokens": [
+          {
+            "crypto_id": 4705,
+            "symbol": "PAXG",
+            "price": 3701,
+            "market_cap": 2100000000,
+            "volume_24h": 180000000
+          },
+          {
+            "crypto_id": 5176,
+            "symbol": "XAUt",
+            "price": 3699,
+            "market_cap": 2400000000,
+            "volume_24h": 94000000
+          }
+        ]
+      }
+    ]
+  },
+  "status": {
+    "timestamp": "2026-12-01T12:00:00Z",
+    "error_code": 0,
+    "credit_count": 1
+  },
+  "synthetic": true
+}
