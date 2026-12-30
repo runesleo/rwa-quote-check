@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "official-rwa",
+  "source": {
+    "label": "CMC RWA v5 replay",
+    "endpoint": "https://pro-api.coinmarketcap.com/v5/real-world-assets/quotes/latest?rwa_id=2,1&convert=USD",
+    "docs_url": "https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets/",
+    "captured_at": "2026-12-04T08:14:22.834Z",
+    "response_sha256": "b1871a8d19a889933ef5bbb09acfc8de46df5f0fa32a2af7a857a23d32d4d238",
+    "returned_token_count": 16,
+    "returned_priced_token_count": 15
+  },
+  "status": "not_comparable",
+  "resolutions": [
+    {
+      "query": "CGO",
+      "state": "matched",
+      "matches": [
+        {
+          "cmc_id": 20245,
+          "symbol": "CGO",
+          "name": "Comtech Gold",
+          "issuer": "Comtech Gold",
+          "rwa_id": 1,
+          "underlying": "GOLD",
+          "price_usd": "116.5593233929619",
+          "quote_time": null
+        }
+      ]
+    },
+    {
+      "query": "PAXG",
+      "state": "matched",
+      "matches": [
+        {
+          "cmc_id": 4705,
+          "symbol": "PAXG",
+          "name": "PAX Gold",
+          "issuer": "Paxos",
+          "rwa_id": 1,
+          "underlying": "GOLD",
+          "price_usd": "3619.1296852230766",
+          "quote_time": null
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "code": "missing_token_quote_time",
+      "cmc_ids": [
+        20245
+      ]
+    },
+    {
+      "code": "missing_token_quote_time",
+      "cmc_ids": [
+        4705
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "cmc_id": 20245,
+      "symbol": "CGO",
+      "name": "Comtech Gold",
+      "issuer": "Comtech Gold",
+      "rwa_id": 1,
+      "underlying": "GOLD",
+      "price_usd": "116.5593233929619",
+      "quote_time": null,
+      "unit_evidence": {
+        "fine_grams_per_token": "0.9999",
+        "label": "1 gram of gold at 999.9 fineness",
+        "label_zh": "每枚 1 克黄金，纯度 999.9‰",
+        "source": "ComTech Gold whitepaper, §4.2",
+        "url": "https://www.comtechgold.com/assets/pdf/cgo_whitepaper_v1.pdf#page=5"
+      },
+      "normalized_price_usd": "3625.76"
+    },
+    {
+      "cmc_id": 4705,
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "issuer": "Paxos",
+      "rwa_id": 1,
+      "underlying": "GOLD",
+      "price_usd": "3619.1296852230766",
+      "quote_time": null,
+      "unit_evidence": {
+        "fine_grams_per_token": "31.1034768",
+        "label": "1 fine troy ounce of gold",
+        "label_zh": "每枚 1 金衡盎司纯金",
+        "source": "Paxos PAX Gold terms, §4.2",
+        "url": "https://www.paxos.com/terms-and-conditions/pax-gold-terms-conditions"
+      },
+      "normalized_price_usd": "3619.13"
+    }
+  ],
+  "nominal_price_ratio": "31.05",
+  "normalization_unit": "USD per fine troy ounce",
+  "normalization_standard_url": "https://www.nist.gov/system/files/documents/2025/12/23/2026_NIST_HB133_AppendixE-20251222.pdf?v=8#page=19",
+  "timestamp_skew_seconds": null,
+  "dispersion_bp": null,
+  "time_policy": {
+    "max_age_seconds": 300,
+    "max_skew_seconds": 60
+  }
+}

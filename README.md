@@ -32,6 +32,8 @@ python3 -B render_quote_check.py
 
 The included [quote evidence](quote_evidence.json) contains the inputs used by the three entry points. The [official run note](proof/verified-run.md) records how to verify the capture hashes. The browser builder generates the complete page from the included evidence and Python rules.
 
+If `quote_evidence.json` is unreadable or malformed, the CLI and page builder exit with a one-line error and MCP returns a tool error. Missing or unusable prices produce `missing_token_price` and no price ratio or dispersion.
+
 ## Connect an MCP client
 
 Install the pinned SDK in an isolated Python environment.

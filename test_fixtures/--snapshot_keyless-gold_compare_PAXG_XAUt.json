@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "keyless-gold",
+  "source": {
+    "label": "CMC Keyless gold replay",
+    "endpoint": "https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/latest?id=36992%2C38093%2C4705%2C5176&convert=USD",
+    "docs_url": "https://coinmarketcap.com/api/keyless/",
+    "captured_at": "2026-12-03T17:06:07.112Z",
+    "response_sha256": "45c996f05fb205b496cd3ae385c250bec571d8ee051815b61bd3fc12bfab5f43",
+    "identity_response_sha256": "b1871a8d19a889933ef5bbb09acfc8de46df5f0fa32a2af7a857a23d32d4d238"
+  },
+  "status": "comparable",
+  "resolutions": [
+    {
+      "query": "PAXG",
+      "state": "matched",
+      "matches": [
+        {
+          "cmc_id": 4705,
+          "symbol": "PAXG",
+          "name": "PAX Gold",
+          "issuer": "Paxos",
+          "rwa_id": 1,
+          "underlying": "GOLD",
+          "price_usd": "3723.186084290671",
+          "quote_time": "2026-12-03T17:05:02.000Z"
+        }
+      ]
+    },
+    {
+      "query": "XAUt",
+      "state": "matched",
+      "matches": [
+        {
+          "cmc_id": 5176,
+          "symbol": "XAUt",
+          "name": "Tether Gold",
+          "issuer": "Tether Holdings",
+          "rwa_id": 1,
+          "underlying": "GOLD",
+          "price_usd": "3721.153485803984",
+          "quote_time": "2026-12-03T17:05:02.000Z"
+        }
+      ]
+    }
+  ],
+  "conditions": [],
+  "quotes": [
+    {
+      "cmc_id": 4705,
+      "symbol": "PAXG",
+      "name": "PAX Gold",
+      "issuer": "Paxos",
+      "rwa_id": 1,
+      "underlying": "GOLD",
+      "price_usd": "3723.186084290671",
+      "quote_time": "2026-12-03T17:05:02.000Z",
+      "unit_evidence": {
+        "fine_grams_per_token": "31.1034768",
+        "label": "1 fine troy ounce of gold",
+        "label_zh": "每枚 1 金衡盎司纯金",
+        "source": "Paxos PAX Gold terms, §4.2",
+        "url": "https://www.paxos.com/terms-and-conditions/pax-gold-terms-conditions"
+      },
+      "normalized_price_usd": "3723.19"
+    },
+    {
+      "cmc_id": 5176,
+      "symbol": "XAUt",
+      "name": "Tether Gold",
+      "issuer": "Tether Holdings",
+      "rwa_id": 1,
+      "underlying": "GOLD",
+      "price_usd": "3721.153485803984",
+      "quote_time": "2026-12-03T17:05:02.000Z",
+      "unit_evidence": {
+        "fine_grams_per_token": "31.1034768",
+        "label": "1 fine troy ounce of gold",
+        "label_zh": "每枚 1 金衡盎司纯金",
+        "source": "Tether Gold Relevant Information Document, page 5",
+        "url": "https://gold.tether.to/Relevant%20Information%20Document%20-%20TG%20Commodities%2C%20S.A.%20de%20C.V.%20%28ENG%29.pdf#page=5"
+      },
+      "normalized_price_usd": "3721.15"
+    }
+  ],
+  "nominal_price_ratio": "1.00",
+  "normalization_unit": "USD per fine troy ounce",
+  "normalization_standard_url": "https://www.nist.gov/system/files/documents/2025/12/23/2026_NIST_HB133_AppendixE-20251222.pdf?v=8#page=19",
+  "timestamp_skew_seconds": 0.0,
+  "dispersion_bp": "5.46",
+  "time_policy": {
+    "max_age_seconds": 300,
+    "max_skew_seconds": 60
+  }
+}

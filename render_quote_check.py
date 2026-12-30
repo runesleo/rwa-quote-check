@@ -8,18 +8,37 @@ from itertools import product
 from pathlib import Path
 
 from cmc_rwa_probe import utc
-from rwa_quote_check import compare, load_evidence, lookup, snapshot_reference
+from rwa_quote_check import EvidenceError, compare, in_price_range, load_evidence, lookup, snapshot_reference
 
 HERE = Path(__file__).resolve().parent
 SHANGHAI = timezone(timedelta(hours=8))
 
 
 def usd(value):
-    return "$" + f"{Decimal(value):,.2f}" if value is not None else "—"
+    if value is None:
+        return "—"
+    number = Decimal(value)
+    return f"${number:,.2f}" if in_price_range(number) else "—"
 
 
 def shanghai(value):
-    return utc(value).astimezone(SHANGHAI).strftime("%Y-%m-%d %H:%M:%S UTC+8")
+    try:
+        return utc(value).astimezone(SHANGHAI).strftime("%Y-%m-%d %H:%M:%S UTC+8")
+    except (ValueError, OverflowError):
+        raise EvidenceError("timestamp cannot be displayed in UTC+8") from None
+
+
+def display_check(evidence, key, first, second):
+    result = compare(evidence, key, first, second)
+    # Keep browser formatters from coercing invalid prices or dates.
+    fields = {"missing_token_price": "price_usd", "invalid_token_quote_time": "quote_time"}
+    for condition in result["conditions"]:
+        field = fields.get(condition["code"])
+        if field:
+            for quote in result["quotes"]:
+                if quote["cmc_id"] in condition["cmc_ids"]:
+                    quote[field] = None
+    return result
 
 
 def boot_payload(evidence):
@@ -33,7 +52,7 @@ def boot_payload(evidence):
         }
         checks = {}
         for ai, bi in product(ids, repeat=2):
-            result = compare(evidence, key, ai, bi)
+            result = display_check(evidence, key, ai, bi)
             checks[f"{ai}:{bi}"] = {
                 field: result[field] for field in (
                     "status", "conditions", "quotes", "nominal_price_ratio",
@@ -53,20 +72,25 @@ def boot_payload(evidence):
 
 
 def fallback_cards(evidence):
-    first = compare(evidence, "official-rwa", "CGO", "PAXG")
+    first = display_check(evidence, "official-rwa", "CGO", "PAXG")
     items = []
     for row in first["quotes"]:
         unit = row["unit_evidence"]
+        link = (
+            f'<p class="unit-source"><a href="{html.escape(unit["url"], quote=True)}">'
+            f'{html.escape(unit["label"])} ↗</a></p>'
+        ) if unit else ""
         items.append(
             f'<article class="quote"><div class="identity"><strong>{html.escape(row["symbol"])}</strong>'
-            f'<span>{html.escape(row["issuer"] or row["name"])}</span></div>'
+            f'<span>{html.escape(row.get("issuer") or row["name"])}</span></div>'
             f'<dl><div><dt>USD / token</dt><dd>{usd(row["price_usd"])}</dd></div>'
             '<div><dt>USD / fine troy oz</dt>'
             f'<dd data-field="normalized">{usd(row["normalized_price_usd"])}</dd></div>'
             f'<div><dt>Quote time</dt><dd>Unavailable</dd></div></dl>'
-            f'<p class="unit-source"><a href="{html.escape(unit["url"], quote=True)}">'
-            f'{html.escape(unit["label"])} ↗</a></p></article>'
+            f'{link}</article>'
         )
+    if first["nominal_price_ratio"] is None:
+        return '<p>Comparison unavailable.</p><div class="quote-grid">' + "".join(items) + "</div>"
     return (
         '<div class="verdict blocked" id="verdict" data-status="not_comparable">'
         '<div><strong>Quote times needed</strong><p>CGO and PAXG can be shown in the same unit.'
@@ -87,15 +111,18 @@ def render():
     names = "".join(f"<li>{html.escape(row['name'])} · {row['cmc_id']}</li>" for row in nvda["matches"])
     fallback = (
         '<details><summary>NVDA resolves to two CMC IDs</summary><ul>' + names + '</ul></details>'
-        '<details><summary>Timed gold replay · ' + timed["dispersion_bp"] + ' bp</summary>'
-        '<p>PAXG and XAUt share the token quote timestamp ' +
-        shanghai(timed["quotes"][0]["quote_time"]) + '.</p></details>'
     )
+    if timed["status"] == "comparable":
+        fallback += (
+            '<details><summary>Timed gold replay · ' + timed["dispersion_bp"] + ' bp</summary>'
+            '<p>PAXG and XAUt share the token quote timestamp ' +
+            shanghai(timed["quotes"][0]["quote_time"]) + '.</p></details>'
+        )
     receipt = (
         '<div class="source-body"><p>' + html.escape(first["label"]) + ' · ' +
         shanghai(first["captured_at"]) + '</p><p>GET <code>' +
         html.escape(first["endpoint"]) + '</code></p><p>Response SHA-256 <code>' +
-        first["response_sha256"] + '</code></p><p>CMC returned 16 token entries. '
+        html.escape(first["response_sha256"]) + '</code></p><p>CMC returned 16 token entries. '
         'This replay includes seven selected entries.</p></div>'
     )
     template = (HERE / "quote_check.template.html").read_text(encoding="utf-8")
@@ -111,4 +138,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=HERE / "demo.html")
     args = parser.parse_args()
-    args.out.write_text(render(), encoding="utf-8")
+    try:
+        args.out.write_text(render(), encoding="utf-8")
+    except EvidenceError as exc:
+        raise SystemExit(str(exc))
+    except RecursionError:
+        raise SystemExit(str(EvidenceError("JSON nesting too deep"))) from None
+    except OSError as exc:
+        raise SystemExit(f"Cannot render {str(args.out)!r}: {exc.strerror}") from None
