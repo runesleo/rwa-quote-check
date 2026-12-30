@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "snapshot_id": "official-rwa",
+  "source": {
+    "label": "CMC RWA v5 replay",
+    "endpoint": "https://pro-api.coinmarketcap.com/v5/real-world-assets/quotes/latest?rwa_id=2,1&convert=USD",
+    "docs_url": "https://coinmarketcap.com/api/documentation/pro-api-reference/real-world-assets/",
+    "captured_at": "2026-12-04T08:14:22.834Z",
+    "response_sha256": "b1871a8d19a889933ef5bbb09acfc8de46df5f0fa32a2af7a857a23d32d4d238",
+    "returned_token_count": 16,
+    "returned_priced_token_count": 15
+  },
+  "query": "NVDA",
+  "state": "ambiguous",
+  "matches": [
+    {
+      "cmc_id": 38153,
+      "symbol": "NVDA",
+      "name": "NVIDIA (Derivatives)",
+      "issuer": "NA (Derivatives)",
+      "rwa_id": 2,
+      "underlying": "NVDA",
+      "price_usd": "143.63150065208777",
+      "quote_time": null
+    },
+    {
+      "cmc_id": 40685,
+      "symbol": "NVDA",
+      "name": "NVIDIA Tokenized Stock (Robinhood)",
+      "issuer": "Robinhood",
+      "rwa_id": 2,
+      "underlying": "NVDA",
+      "price_usd": "143.259443626050956471",
+      "quote_time": null
+    }
+  ]
+}
